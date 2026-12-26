@@ -5,5 +5,5 @@
   "compatibility_date": "2026-10-01",
   "assets": { "directory": "dist", "run_worker_first": ["/api/*"] },
   // The id of the online database, as printed by "wrangler d1 create".
-  "d1_databases": [{ "binding": "DB", "database_name": "riad-fnar", "database_id": "00000000-0000-0000-0000-000000000000" }]
+  "d1_databases": [{ "binding": "DB", "database_name": "riad-fnar", "database_id": "fac710d1-722e-4f51-9a5d-8dd1a1c43414" }]
 }
