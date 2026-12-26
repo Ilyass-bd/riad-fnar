@@ -1,5 +1,7 @@
 # Riad Fnar
 
+Live: https://riad-fnar.ilyass-bd.workers.dev
+
 A demo guesthouse in Marrakech. The guest chooses dates on a plan of the house, where the free rooms light up, sees the total price and sends a request. The owner confirms it from a calendar. French, English and Arabic, light and dark, made for phones first.
 
 ![Home page](screenshots/home.png)
