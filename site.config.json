@@ -1,0 +1,57 @@
+{
+  "name": "Riad Fnar",
+  "whatsappNumber": "+212701146769",
+  "phone": "+212 701 146 769",
+  "timeZone": "Africa/Casablanca",
+  "address": {
+    "fr": "12 derb Fnar, médina, Marrakech (adresse fictive)",
+    "en": "12 Derb Fnar, medina, Marrakech (sample address)",
+    "ar": "12 درب الفنار، المدينة القديمة، مراكش (عنوان وهمي)"
+  },
+  "checkIn": "14:00",
+  "checkOut": "11:00",
+  "cancelDays": 7,
+  "touristTax": 25,
+  "extras": [
+    { "id": "transfer", "price": 150, "per": "stay", "name": { "fr": "Transfert depuis l’aéroport", "en": "Airport pick-up", "ar": "النقل من المطار" } },
+    { "id": "dinner", "price": 180, "per": "guest", "name": { "fr": "Dîner au patio, le premier soir", "en": "Courtyard dinner on the first evening", "ar": "عشاء في الفناء في الليلة الأولى" } }
+  ],
+  "rooms": [
+    {
+      "id": "safran", "price": 850, "guests": 2, "size": 20, "photo": "/photos/safran.webp",
+      "name": { "fr": "Safran", "en": "Saffron", "ar": "الزعفران" },
+      "bed": { "fr": "Un grand lit", "en": "One double bed", "ar": "سرير كبير" },
+      "line": { "fr": "La plus claire, face à la porte verte.", "en": "The brightest room, facing the green door.", "ar": "أكثر الغرف ضوءا، أمام الباب الأخضر." }
+    },
+    {
+      "id": "cedre", "price": 950, "guests": 2, "size": 22, "photo": "/photos/cedre.webp",
+      "name": { "fr": "Cèdre", "en": "Cedar", "ar": "الأرز" },
+      "bed": { "fr": "Un grand lit", "en": "One double bed", "ar": "سرير كبير" },
+      "line": { "fr": "Tête de lit sculptée et lanternes de chevet.", "en": "Carved headboard and bedside lanterns.", "ar": "سرير خشبي منقوش وقناديل بجانبه." }
+    },
+    {
+      "id": "menthe", "price": 900, "guests": 2, "size": 21, "photo": "/photos/menthe.webp",
+      "name": { "fr": "Menthe", "en": "Mint", "ar": "النعناع" },
+      "bed": { "fr": "Un grand lit", "en": "One double bed", "ar": "سرير كبير" },
+      "line": { "fr": "Un coin thé derrière les rideaux bleus.", "en": "A tea corner behind the blue curtains.", "ar": "ركن للشاي خلف الستائر الزرقاء." }
+    },
+    {
+      "id": "palmier", "price": 700, "guests": 2, "size": 15, "photo": "/photos/palmier.webp",
+      "name": { "fr": "Palmier", "en": "Palm", "ar": "النخلة" },
+      "bed": { "fr": "Un lit double", "en": "One small double bed", "ar": "سرير مزدوج صغير" },
+      "line": { "fr": "La plus petite et la plus calme.", "en": "The smallest and the quietest.", "ar": "الأصغر والأكثر هدوءا." }
+    },
+    {
+      "id": "amande", "price": 800, "guests": 2, "size": 19, "photo": "/photos/amande.webp",
+      "name": { "fr": "Amande", "en": "Almond", "ar": "اللوز" },
+      "bed": { "fr": "Deux lits simples", "en": "Two single beds", "ar": "سريران منفردان" },
+      "line": { "fr": "Deux lits séparés, près de l’entrée.", "en": "Two separate beds, close to the entrance.", "ar": "سريران منفصلان قرب المدخل." }
+    },
+    {
+      "id": "grenade", "price": 1500, "guests": 4, "size": 38, "photo": "/photos/grenade.webp",
+      "name": { "fr": "Grenade", "en": "Pomegranate", "ar": "الرمان" },
+      "bed": { "fr": "Un grand lit et deux banquettes", "en": "One double bed and two day beds", "ar": "سرير كبير وأريكتان للنوم" },
+      "line": { "fr": "La suite des familles, avec son salon.", "en": "The family suite, with its own sitting area.", "ar": "جناح العائلات مع صالون خاص." }
+    }
+  ]
+}

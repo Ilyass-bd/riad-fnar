@@ -1,0 +1,260 @@
+/* Riad Fnar. Pool-tile green is the house, plaster pink is the ground,
+   lantern amber only ever means "this room is free". */
+:root {
+  --bg: #f8ebe8;
+  --surface: #fffaf9;
+  --text: #17302a;
+  --muted: #536660;
+  --line: #dfc9c4;
+  --house: #12473c;
+  --on-house: #fbeeea;
+  --action: #12473c;
+  --on-action: #fff;
+  --lamp: #f6c052;
+  --on-lamp: #2d1e03;
+  --unlit: #1f5d50;
+  --on-unlit: #c4ddd5;
+  --floor: #e6efe9;
+  --tile: #a9cdbf;
+  --water: #1c8a78;
+  --error: #9c1f2e;
+  --display: "El Messiri Variable", serif;
+  --body: "Alexandria Variable", system-ui, sans-serif;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0a1f1a;
+  --surface: #11302a;
+  --text: #f5e6e1;
+  --muted: #a5bcb4;
+  --line: #28493f;
+  --house: #061511;
+  --action: #f6c052;
+  --on-action: #2d1e03;
+  --unlit: #143c33;
+  --on-unlit: #9dbab0;
+  --floor: #16382f;
+  --tile: #25564a;
+  --water: #13695b;
+  --error: #ffa3a3;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 300 1rem/1.6 var(--body); -webkit-text-size-adjust: 100%; }
+h1, h2, h3, p, ul, dl, dd, fieldset, table { margin: 0; padding: 0; }
+h1, h2, h3, .brand { font-family: var(--display); font-weight: 500; line-height: 1.15; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+strong { font-weight: 600; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; object-fit: cover; }
+a { color: inherit; text-underline-offset: 0.2em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; box-shadow: 0 0 0 2px var(--house); }
+h2:focus { outline: none; box-shadow: none; }
+.wrap { width: min(100% - 2rem, 1180px); margin-inline: auto; }
+.muted { color: var(--muted); }
+.error { color: var(--error); font-weight: 500; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.trap { position: absolute; inset-inline-start: -9999px; }
+.skip { position: absolute; inset-inline-start: 1rem; top: -5rem; z-index: 5; padding: 0.7rem 1rem; background: var(--action); color: var(--on-action); }
+.skip:focus { top: 1rem; }
+
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.5rem 1.4rem; border: 2px solid var(--action); border-radius: 6px; background: var(--action); color: var(--on-action); font-weight: 500; text-decoration: none; }
+.button.line { background: none; color: var(--text); }
+.button:disabled { opacity: 0.5; cursor: default; }
+.link { min-height: 44px; padding: 0 0.3rem; border: 0; background: none; text-decoration: underline; text-underline-offset: 0.2em; }
+label { display: grid; gap: 0.3rem; font-size: 0.9rem; font-weight: 400; }
+input, select, textarea { width: 100%; min-width: 0; min-height: 48px; padding: 0.6rem 0.8rem; border: 1px solid var(--muted); border-radius: 6px; background: var(--surface); font-size: 1rem; }
+[aria-invalid] { border-color: var(--error); }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.8rem 1rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; font-size: clamp(1.15rem, 5.2vw, 1.5rem); text-decoration: none; }
+.top nav { display: none; gap: 1.6rem; margin-inline-start: auto; }
+.top nav a { padding-block: 0.6rem; text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+.tools { display: flex; align-items: center; gap: 0.3rem; margin-inline-start: auto; }
+.languages { display: flex; }
+.tools button { min-width: 38px; height: 44px; padding: 0; border: 0; background: none; }
+.languages button[aria-pressed="true"] { font-weight: 700; box-shadow: inset 0 -3px var(--lamp); }
+.theme { display: grid; place-items: center; }
+
+/* The welcome: the courtyard on one side, the plan of the house on the other. */
+.view { position: relative; background: var(--house); }
+.view img { width: 100%; height: 46svh; min-height: 280px; }
+.view::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgb(4 24 19 / 0.88)); }
+.view h1 { position: absolute; z-index: 1; inset: auto 1rem 1.2rem; color: #fff; font-size: clamp(1.9rem, 7.4vw, 3.6rem); }
+.choose { padding: 1.4rem 1rem 2rem; }
+.dates { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.dates label:last-child { grid-column: 1 / -1; }
+.status { min-height: 5.6rem; padding-block: 1rem; }
+.status strong { font-size: 1.15rem; }
+
+/* The house from above. The gaps between rooms are its walls. */
+.plan { display: grid; grid-template: "safran safran cedre cedre" 1fr "grenade patio patio menthe" 1fr "grenade patio patio palmier" 1fr "amande amande entrance entrance" 1fr / 1.15fr 0.85fr 0.85fr 1.15fr; gap: 9px; aspect-ratio: 1; max-width: 620px; margin-inline: auto; padding: 9px; background: var(--house); }
+.cell { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; padding: 0.3rem; border: 0; background: var(--unlit); color: var(--on-unlit); font-size: 0.8rem; line-height: 1.3; text-align: center; transition: background-color 0.45s, color 0.45s; }
+.cell strong { font: 600 clamp(1rem, 4.2vw, 1.45rem)/1.2 var(--display); }
+.cell.lit { background: radial-gradient(circle at 50% 45%, #ffdf96, var(--lamp) 75%); color: var(--on-lamp); font-weight: 500; }
+/* The doorway of each room opens onto the courtyard. */
+.cell::after { content: ""; position: absolute; background: var(--floor); transition: background-color 0.45s; }
+.cell.lit::after { background: var(--lamp); }
+.safran::after, .cedre::after { top: 100%; width: 30px; height: 9px; }
+.safran::after { inset-inline-end: 14%; } .cedre::after { inset-inline-start: 14%; }
+.amande::after, .entrance::after { bottom: 100%; width: 30px; height: 9px; }
+.amande::after { inset-inline-end: 14%; } .entrance::after { inset-inline-start: 14%; }
+.grenade::after, .menthe::after, .palmier::after { width: 9px; height: 30px; }
+.grenade::after { inset-inline-start: 100%; }
+.menthe::after, .palmier::after { inset-inline-end: 100%; }
+.plan .safran { grid-area: safran; } .plan .cedre { grid-area: cedre; } .plan .menthe { grid-area: menthe; } .plan .palmier { grid-area: palmier; } .plan .amande { grid-area: amande; } .plan .grenade { grid-area: grenade; }
+.entrance { grid-area: entrance; background: var(--floor); color: var(--text); }
+.entrance::before { content: ""; position: absolute; top: 100%; width: 38%; height: 9px; background: var(--floor); }
+.patio { grid-area: patio; width: 100%; height: 100%; min-height: 0; }
+.floor { fill: var(--floor); } .star { fill: var(--tile); } .dot { fill: var(--unlit); opacity: 0.45; }
+.rim { fill: #fbeeea; } .water { fill: var(--water); }
+.ripple { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; opacity: 0.5; }
+.tree circle { fill: #2f7a4c; } .tree path { stroke: #9ed0a0; stroke-width: 1.500; }
+
+#rooms { padding-block: clamp(3rem, 8vw, 6rem); }
+.rooms { display: grid; gap: 2.8rem 2rem; margin-top: 2rem; }
+.rooms img { width: 100%; aspect-ratio: 3 / 2; }
+.rooms li > div { padding-top: 1rem; }
+.rooms h3 { font-size: 1.8rem; }
+.offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-block: 0.8rem; font-weight: 600; }
+.lamp { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 400; }
+.lamp::before { content: ""; width: 12px; height: 12px; border: 2px solid var(--unlit); }
+.lamp.lit::before { background: var(--lamp); border-color: var(--lamp); outline: 1px solid var(--text); }
+
+.house { display: grid; background: var(--house); color: var(--on-house); }
+.house > img { width: 100%; height: 100%; max-height: 60svh; }
+.house > div { padding: 2.500rem 1rem 3rem; }
+.house h2 { margin-bottom: 1rem; }
+.house p { max-width: 34rem; }
+.house dl { max-width: 40rem; margin-top: 1.8rem; }
+.house dl div { display: grid; grid-template-columns: 7.500rem 1fr; gap: 1rem; padding-block: 0.8rem; border-top: 1px solid rgb(251 238 234 / 0.25); }
+.house dt { font-weight: 600; }
+
+/* Write to us: one message, two ways to send it. */
+.write { display: grid; gap: 1.8rem; padding-block: clamp(3rem, 8vw, 6rem) 2rem; }
+.write h2 { margin-bottom: 0.8rem; }
+.write h3 { font-size: 1.8rem; }
+.write > div > p { max-width: 30rem; margin-bottom: 1rem; }
+.write form { display: grid; gap: 1.2rem; justify-items: start; }
+.write form > * { width: 100%; }
+.write form > .button { width: auto; }
+.write legend { margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 400; }
+.write .pair { align-items: start; }
+.ways { display: grid; gap: 0.6rem; }
+.ways label { grid-template-columns: 22px 1fr; align-items: center; gap: 0.9rem; padding: 0.8rem 1rem; border: 1px solid var(--muted); border-radius: 6px; background: var(--surface); font-size: 1rem; cursor: pointer; }
+.ways label:has(:checked) { border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); }
+.ways input { width: 20px; min-height: 20px; margin: 0; accent-color: var(--action); }
+.ways strong, .ways small { display: block; }
+.ways small { color: var(--muted); font-size: 0.85rem; }
+
+footer { padding-block: 2.500rem; }
+footer .wrap { display: grid; gap: 1.5rem; }
+footer address { font-style: normal; }
+footer .muted { font-size: 0.9rem; }
+footer a { display: inline-block; padding-block: 0.5rem; }
+
+/* The booking sheet. */
+.sheet { width: min(100%, 34rem); max-width: none; height: 100dvh; max-height: none; margin: 0; margin-inline-start: auto; padding: 0; border: 0; background: var(--bg); color: var(--text); }
+.sheet::backdrop { background: rgb(4 24 19 / 0.6); }
+.sheet > div { position: relative; min-height: 100%; }
+.sheet img { width: 100%; height: 13rem; }
+.sheet .body { padding: 1.3rem 1rem 2rem; }
+.sheet h2 { margin-bottom: 0.5rem; }
+.sheet .body > p, .sheet .body > div > p { margin-block: 0.6rem 1rem; }
+.sheet form { display: grid; gap: 1rem; }
+.close { position: absolute; z-index: 1; top: 0.8rem; inset-inline-end: 0.8rem; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 6px; background: var(--surface); }
+fieldset { min-width: 0; border: 0; }
+legend { padding: 0; font-weight: 600; }
+.extra { grid-template-columns: 24px 1fr auto; align-items: center; gap: 0.8rem; min-height: 48px; }
+.extra input { width: 22px; min-height: 22px; accent-color: var(--house); }
+[data-theme="dark"] .extra input { accent-color: var(--lamp); }
+.price div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.35rem; }
+.price dd { white-space: nowrap; }
+.price .sum { margin-top: 0.4rem; padding-top: 0.8rem; border-top: 2px solid var(--text); font-size: 1.15rem; font-weight: 600; }
+
+/* The owner area. */
+.owner, .signin { width: min(100% - 2rem, 1180px); margin-inline: auto; padding-block: 1rem 4rem; }
+.signin { max-width: 24rem; display: grid; gap: 1rem; }
+.owner form, .signin form { display: grid; gap: 1rem; }
+.ownerhead { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.2rem; }
+.owner section { padding-top: 2.200rem; }
+.owner h1, .owner h2 { margin-bottom: 0.8rem; font-size: 1.8rem; }
+.today { display: grid; gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
+.today div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.7rem; background: var(--bg); }
+.today dt { color: var(--muted); }
+.today dd { font-weight: 600; text-align: end; }
+.today dd span { display: block; }
+.asks { display: grid; gap: 1rem; }
+.asks li { display: grid; align-content: start; gap: 0.7rem; padding: 1.1rem; background: var(--surface); border-inline-start: 6px solid var(--lamp); }
+.asks .done { border-color: var(--line); }
+.who { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; font-size: 1.15rem; }
+blockquote { margin: 0; padding-inline-start: 0.8rem; border-inline-start: 2px solid var(--line); overflow-wrap: anywhere; }
+.reach { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.reach a { padding-block: 0.6rem; }
+.owner .muted + form, .owner .muted + .rows { margin-top: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.told { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; margin-bottom: 1rem !important; padding: 1rem; background: var(--surface); }
+.owner table { width: 100%; margin-block: 1rem; border-collapse: collapse; table-layout: fixed; }
+.owner thead td, .owner th[scope="row"] { width: 5.800rem; text-align: start; font-weight: 500; font-size: 0.9rem; }
+.owner thead th { padding-bottom: 0.4rem; font-weight: 500; line-height: 1.2; }
+.owner thead small { display: block; font-weight: 300; font-size: 0.7rem; }
+.owner tbody td { height: 40px; padding: 0; border: 1px solid var(--line); }
+tbody td > span { display: block; height: 26px; }
+.booked { background: var(--water); }
+.booked.start { margin-inline-start: 4px; border-start-start-radius: 6px; border-end-start-radius: 6px; }
+.booked.end { margin-inline-end: 4px; border-start-end-radius: 6px; border-end-end-radius: 6px; }
+.waiting { background: repeating-linear-gradient(45deg, var(--lamp) 0 6px, transparent 6px 10px); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.9rem; }
+.legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.legend i { width: 22px; height: 16px; margin: 0; outline: 1px solid var(--line); }
+.rows li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.6rem; border-top: 1px solid var(--line); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+
+@media (max-width: 759px) {
+  .owner tr > :nth-child(n + 9) { display: none; }
+}
+@media (min-width: 620px) {
+  .rooms { grid-template-columns: 1fr 1fr; }
+  .asks, .ways { grid-template-columns: 1fr 1fr; }
+  .dates { grid-template-columns: 1fr 1fr 1fr; }
+  .dates label:last-child { grid-column: auto; }
+}
+@media (min-width: 960px) {
+  .top { gap: 2rem; padding: 1rem 2rem; }
+  .top nav { display: flex; }
+  .top .tools { margin-inline-start: 0; }
+  .welcome { display: grid; grid-template-columns: 1fr 1fr; }
+  .view img { position: absolute; inset: 0; height: 100%; }
+  .view h1 { inset: auto 2rem 2rem; }
+  .choose { padding: 1rem 2.500rem 2.500rem; }
+  .status { min-height: 5rem; }
+  /* The suite is twice as wide, as it is on the plan. */
+  .rooms { grid-template-columns: repeat(6, 1fr); }
+  .rooms li { grid-column: span 2; }
+  .rooms .palmier, .rooms .amande { grid-column: span 3; }
+  .rooms .palmier img, .rooms .amande img { aspect-ratio: 2 / 1; }
+  .rooms .grenade { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: end; }
+  .rooms .grenade img { aspect-ratio: 16 / 9; object-position: 50% 0; }
+  .rooms .palmier img { object-position: 50% 10%; }
+  .rooms .grenade > div { padding: 0; }
+  .house { grid-template-columns: 1fr 1fr; }
+  .house > img { max-height: none; }
+  .house > div { padding: 4rem 2.500rem; }
+  .write { grid-template-columns: 1fr 1.3fr; gap: 4rem; }
+  footer .wrap { grid-template-columns: 1fr 1fr 1fr; align-items: start; }
+  .today { grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .today div { display: block; }
+  .today dd { font-size: 1.2rem; text-align: start; }
+  .asks { grid-template-columns: repeat(3, 1fr); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .owner thead td, .owner th[scope="row"] { width: 8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cell, .cell::after { transition: none; }
+}
