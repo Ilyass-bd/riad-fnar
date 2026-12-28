@@ -6,6 +6,7 @@ import Plan from './Plan.jsx'
 import Booking from './Booking.jsx'
 import Write from './Write.jsx'
 import Owner from './Owner.jsx'
+import MadeBy from './MadeBy.jsx'
 
 const languages = { fr: ['FR', 'Français'], en: ['EN', 'English'], ar: ['ع', 'العربية'] }
 const read = (key) => { try { return localStorage.getItem(key) } catch { return null } }
@@ -150,7 +151,7 @@ export default function App() {
           <address>{config.address[lang]}<br /><a href={`tel:${config.phone.replace(/\s/g, '')}`} dir="ltr">{config.phone}</a><br /><a href="#write">{t.navWrite}</a></address>
           <p className="muted">{t.sample}<br /><a href="#/owner">{t.owner}</a></p>
         </div>
-      </footer>
+      <MadeBy lang={lang} /></footer>
 
       {room && nights > 0 && <Booking key={room.id} t={t} lang={lang} room={room} state={state(room)} stay={{ from, to, nights, guests }} busy={busy} setDates={(a, b) => { setFrom(a); setTo(b) }} close={() => { setRoom(null); loadBusy() }} reload={loadBusy} />}
     </>
