@@ -25,6 +25,7 @@ export default function Owner({ t, lang, tools }) {
     try {
       const [reply, noteReply] = await Promise.all([api('stays'), api('notes')])
       if (reply.status === 401) { try { sessionStorage.removeItem('riad-key') } catch { /* ignore */ } setKey(''); setError(t.wrong); return }
+      if (reply.status === 429) { try { sessionStorage.removeItem('riad-key') } catch { /* ignore */ } setKey(''); setError(t.lockedOut); return }
       if (!reply.ok || !noteReply.ok) throw new Error()
       setNotes(await noteReply.json())
       setList(await reply.json())
